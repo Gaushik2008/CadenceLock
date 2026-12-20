@@ -15,6 +15,10 @@ with sync_playwright() as p:
    assert 'complete' in page.locator('#status').inner_text().lower()
    page.reload();assert 'Verify' in page.locator('#heading').inner_text()
    f.focus();f.press_sequentially('abcD',delay=45);page.locator('#tolerance').evaluate("(e)=>{e.value=100;e.dispatchEvent(new Event('input'))}");page.locator('#submit').click();page.wait_for_function("!document.querySelector('#submit').disabled");assert 'similarity' in page.locator('#status').inner_text()
+   for _ in range(6):
+    f.focus();f.press_sequentially('wrong');page.locator('#submit').click();page.wait_for_function("!document.querySelector('#submit').disabled");assert 'phrase mismatch' in page.locator('#status').inner_text()
+   assert page.locator('#history .history-row').count()==5
+   page.reload();assert page.locator('#history .history-row').count()==5;assert all('Denied' in s for s in page.locator('.history-row').all_text_contents())
    page.locator('#demo-match').click();page.wait_for_timeout(200);page.screenshot(path='screenshot.jpg',type='jpeg',quality=88,full_page=True);f.focus();f.press('Control+a');f.press('Backspace');assert f.input_value()=='';f.evaluate("(e)=>e.dispatchEvent(new ClipboardEvent('paste',{cancelable:true,bubbles:true}))");assert f.input_value()==''
   assert not errors,errors
   page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(200);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),name+' horizontal overflow'
