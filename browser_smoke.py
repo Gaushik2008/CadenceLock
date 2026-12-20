@@ -1,0 +1,24 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import time, json
+import os
+base=os.environ.get('BASE_URL','http://127.0.0.1:8000/')
+with sync_playwright() as p:
+ b=p.chromium.launch(args=['--no-sandbox'])
+ for name in ['CadenceLock']:
+  c=b.new_context(viewport={'width':1280,'height':800});page=c.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
+  page.goto(base);print(name, 'loaded',flush=True)
+  if True:
+   f=page.locator('#phrase')
+   for i in range(3):
+    f.focus();f.press_sequentially('abcde',delay=45);f.press('Backspace');f.press('Backspace');f.press('Shift+D');assert f.input_value()=='abcD';page.locator('#submit').click()
+   assert 'complete' in page.locator('#status').inner_text().lower()
+   page.reload();assert 'Verify' in page.locator('#heading').inner_text()
+   f.focus();f.press_sequentially('abcD',delay=45);page.locator('#tolerance').evaluate("(e)=>{e.value=100;e.dispatchEvent(new Event('input'))}");page.locator('#submit').click();assert 'similarity' in page.locator('#status').inner_text()
+   f.focus();f.press('Control+a');f.press('Backspace');assert f.input_value()=='';f.evaluate("(e)=>e.dispatchEvent(new ClipboardEvent('paste',{cancelable:true,bubbles:true}))");assert f.input_value()==''
+  assert not errors,errors
+  page.screenshot(path='screenshot.jpg',type='jpeg',quality=65)
+  page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(200);assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),name+' horizontal overflow'
+  assert not errors,errors
+  print(name,'browser smoke PASS',flush=True);c.close()
+ b.close()
