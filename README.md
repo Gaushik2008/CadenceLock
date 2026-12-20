@@ -6,9 +6,11 @@ Keystroke timing authentication demo.
 
 ## Working application
 
+**[Open live demo](https://cadencelock-delta.vercel.app)**
+
 ![CadenceLock real Chromium screenshot](screenshot.jpg)
 
-[Passing browser and engine verification run](https://github.com/Gaushik2008/CadenceLock/actions/runs/50609461834).
+[Passing browser and engine verification run](https://github.com/Gaushik2008/CadenceLock/actions/runs/50660459741).
 
 ## Run locally
 Open an HTTP server in the repository:
@@ -39,7 +41,7 @@ Browser storage is readable and mutable; the phrase is stored as a salted SHA-25
 | Optional stories | Five-attempt history and normalized timing |
 | Demo | Synthetic score comparison isolated from enrolled data |
 
-The passing verification run covers engine regressions, simulated DOM interactions, actual Chromium smoke tests and 390px layout overflow checks. See the limitations below for remaining edge cases.
+The passing verification run covers engine regressions, simulated DOM interactions, actual Chromium smoke tests and 390px layout overflow checks. See Limitations for remaining edge cases.
 
 ## Tests
 ```sh
@@ -58,9 +60,9 @@ Click Similar cadence and Different cadence to inspect the synthetic scoring exa
 Run the optional DOM integration smoke test with Node.js and jsdom installed in the testing environment: `node dom_smoke.cjs`. This dependency is used only for tests, never by the application.
 
 ## Deployment
-Import this repository into Vercel. Select **Other**, leave build command empty and serve the repository root. No environment variables. Alternatively deploy as any static HTTPS site. Open the deployed URL and manually verify the user stories; add the deployed URL to this README.
+Import this repository into Vercel. Select **Other**, leave build command empty and serve the repository root. No environment variables. Alternatively deploy as any static HTTPS site. Current production URL: [https://cadencelock-delta.vercel.app](https://cadencelock-delta.vercel.app). Open it and verify the user stories after each deployment.
 
 ## Submission status
-Source implementation, local tests, Chromium CI and screenshot evidence completed. Live deployment URL is still pending; no claim of final judging readiness. Verify organizer AI-assistance/disclosure rules before submitting. Implementation was AI-assisted.
+Source implementation, local tests, Chromium CI and screenshot evidence completed. Public Vercel application opened successfully in Chromium on 20 December 2026. Live page availability was verified; the detailed browser acceptance suite ran against the candidate source, not every production interaction. Verify organizer AI-assistance/disclosure rules before submitting. Implementation was AI-assisted.
 
 Optional browser smoke script: install Playwright for Python and Chromium in your test environment (not application dependencies), start the local server, and run `python browser_smoke.py`. It captures a screenshot after interaction checks. The script passed in GitHub Actions; local execution requires a supported Chromium installation.
