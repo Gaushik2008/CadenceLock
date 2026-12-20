@@ -11,10 +11,10 @@ with sync_playwright() as p:
   if True:
    f=page.locator('#phrase')
    for i in range(3):
-    f.focus();f.press_sequentially('abcde',delay=45);f.press('Backspace');f.press('Backspace');f.press('Shift+D');assert f.input_value()=='abcD';page.locator('#submit').click()
+    f.focus();f.press_sequentially('abcde',delay=45);f.press('Backspace');f.press('Backspace');f.press('Shift+D');assert f.input_value()=='abcD';page.locator('#submit').click();page.locator('#submit').wait_for(state='visible');page.wait_for_function("!document.querySelector('#submit').disabled")
    assert 'complete' in page.locator('#status').inner_text().lower()
    page.reload();assert 'Verify' in page.locator('#heading').inner_text()
-   f.focus();f.press_sequentially('abcD',delay=45);page.locator('#tolerance').evaluate("(e)=>{e.value=100;e.dispatchEvent(new Event('input'))}");page.locator('#submit').click();assert 'similarity' in page.locator('#status').inner_text()
+   f.focus();f.press_sequentially('abcD',delay=45);page.locator('#tolerance').evaluate("(e)=>{e.value=100;e.dispatchEvent(new Event('input'))}");page.locator('#submit').click();page.wait_for_function("!document.querySelector('#submit').disabled");assert 'similarity' in page.locator('#status').inner_text()
    f.focus();f.press('Control+a');f.press('Backspace');assert f.input_value()=='';f.evaluate("(e)=>e.dispatchEvent(new ClipboardEvent('paste',{cancelable:true,bubbles:true}))");assert f.input_value()==''
   assert not errors,errors
   page.screenshot(path='screenshot.jpg',type='jpeg',quality=65)

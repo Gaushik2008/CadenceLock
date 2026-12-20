@@ -21,7 +21,7 @@ Visit http://localhost:8000. All application code is vanilla HTML, CSS and JavaS
 2. In `engine.js score()`, strict deviation = 100 × mean(abs(actual − expected) / max(expected, 1 ms)). A single 200 ms expected / 300 ms observed interval yields 50% similarity (50% deviation). The slider allows the maximum mean deviation; it does not change the calculated score. Normalized mode divides each sequence by its own mean.
 
 ### Limitations
-Browser storage is readable and mutable; the phrase is stored locally as plain text. This is a demonstration, not secure authentication. Never use a real password. Physical keyboard required; IME/mobile keyboard support is not guaranteed.
+Browser storage is readable and mutable; the phrase is stored as a salted SHA-256 verifier (not plaintext); this does not prevent offline guessing of weak phrases. Old plaintext profiles are removed and must be re-enrolled. This is a demonstration, not secure authentication. Never use a real password. Physical keyboard required; IME/mobile keyboard support is not guaranteed.
 
 ## Tests
 ```sh
@@ -29,7 +29,15 @@ node --check engine.js
 node --check app.js
 node test.js
 ```
-Engine tests and DOM integration smoke checks passed in the development environment. A real Chromium executable was unavailable; physical pointer workflows, visual layout, browser console, and deployed behavior are not certified. DOM smoke checks use a simulated DOM, not a browser.
+Expanded engine tests and simulated DOM integration smoke checks passed in the development environment. A real Chromium executable was unavailable locally; physical pointer workflows, visual layout, browser console, and deployed behavior are not certified. DOM smoke checks use a simulated DOM, not a browser.
+
+## Judge demo (60 seconds)
+Click Similar cadence and Different cadence to inspect the synthetic scoring example without touching an enrolled profile. Then type a disposable 4–64-character phrase three times, verify it, and compare the retained beat bars. Change tolerance and timing mode before repeating verification.
+
+## Verified regression coverage
+61 profile lengths; invalid profile validation; simulated DOM enrollment, salt/hash persistence, verification, input reset and isolated scoring demo.
+
+Run the optional DOM integration smoke test with Node.js and jsdom installed in the testing environment: `node dom_smoke.cjs`. This dependency is used only for tests, never by the application.
 
 ## Deployment
 Import this repository into Vercel. Select **Other**, leave build command empty and serve the repository root. No environment variables. Alternatively deploy as any static HTTPS site. Open the deployed URL and manually verify the user stories; add a real screenshot or short recording and the deployed URL to this README.
