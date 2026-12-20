@@ -14,7 +14,8 @@ with sync_playwright() as p:
     f.focus();f.press_sequentially('abcde',delay=45);f.press('Backspace');f.press('Backspace');f.press('Shift+D');assert f.input_value()=='abcD';page.locator('#submit').click();page.locator('#submit').wait_for(state='visible');page.wait_for_function("!document.querySelector('#submit').disabled")
    assert 'complete' in page.locator('#status').inner_text().lower()
    page.reload();assert 'Verify' in page.locator('#heading').inner_text()
-   f.focus();f.press_sequentially('abcD',delay=45);page.locator('#tolerance').evaluate("(e)=>{e.value=100;e.dispatchEvent(new Event('input'))}");page.locator('#submit').click();page.wait_for_function("!document.querySelector('#submit').disabled");assert 'similarity' in page.locator('#status').inner_text()
+   page.locator('#mode').select_option('normalized')
+   f.focus();f.press_sequentially('abcD',delay=45);page.locator('#tolerance').evaluate("(e)=>{e.value=100;e.dispatchEvent(new Event('input'))}");page.locator('#submit').click();page.wait_for_function("!document.querySelector('#submit').disabled");assert 'similarity' in page.locator('#status').inner_text();assert 'normalized' in page.locator('#breakdown').inner_text()
    for _ in range(6):
     f.focus();f.press_sequentially('wrong');assert page.locator('#status').inner_text()=='';page.locator('#submit').click();page.wait_for_function("!document.querySelector('#submit').disabled");assert 'phrase mismatch' in page.locator('#status').inner_text()
    assert page.locator('#history .history-row').count()==5
