@@ -4,7 +4,13 @@ Keystroke timing authentication demo.
 
 [Official challenge brief](https://geekhaven-scriptwars-2026.vercel.app/tasks/cadence-lock)
 
-## Working application\n\n![CadenceLock real Chromium screenshot](screenshot.jpg)\n\n[Passing browser and engine verification run](https://github.com/Gaushik2008/CadenceLock/actions/runs/50609267481).\n\n## Run locally
+## Working application
+
+![CadenceLock real Chromium screenshot](screenshot.jpg)
+
+[Passing browser and engine verification run](https://github.com/Gaushik2008/CadenceLock/actions/runs/50609461834).
+
+## Run locally
 Open an HTTP server in the repository:
 ```sh
 python3 -m http.server 8000
@@ -22,6 +28,18 @@ Visit http://localhost:8000. All application code is vanilla HTML, CSS and JavaS
 
 ### Limitations
 Browser storage is readable and mutable; the phrase is stored as a salted SHA-256 verifier (not plaintext); this does not prevent offline guessing of weak phrases. Old plaintext profiles are removed and must be re-enrolled. This is a demonstration, not secure authentication. Never use a real password. Physical keyboard required; IME/mobile keyboard support is not guaranteed.
+
+## Challenge acceptance evidence
+
+| Area | Implementation |
+|---|---|
+| Enrollment & persistence | Three samples; salted phrase verifier and averaged intervals |
+| Keyboard hygiene | Repeat ignored; paste blocked; backspace trims timestamps |
+| Comparison & feedback | Strict and normalized modes, tolerance slider, beat bars, numeric result |
+| Optional stories | Five-attempt history and normalized timing |
+| Demo | Synthetic score comparison isolated from enrolled data |
+
+The passing verification run covers engine regressions, simulated DOM interactions, actual Chromium smoke tests and 390px layout overflow checks. See the limitations below for remaining edge cases.
 
 ## Tests
 ```sh
