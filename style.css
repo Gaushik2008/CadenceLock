@@ -90,3 +90,9 @@ footer { width: calc(100% - 48px); max-width: 1320px; margin: 14px auto 24px; co
   footer { width: calc(100% - 24px); }
 }
 @media(max-width: 360px) { .settings { grid-template-columns: 1fr; gap: 8px; } }
+
+/* Progress tracks use consistent contrast and thickness across engines. */
+progress { appearance: none; -webkit-appearance: none; display: block; height: 8px; border: 0; background: #dce3ed; border-radius: 3px; overflow: hidden; }
+progress::-webkit-progress-bar { background: #dce3ed; border-radius: 3px; }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 3px; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 3px; }
